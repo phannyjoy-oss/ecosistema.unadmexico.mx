@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Ecosistema Digital de Aprendizaje Autogestivo - UnADM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER PRE-LOGIN -->
+    <header class="header-pre" id="headerPre">
+        <div class="header-top">
+            <div class="header-logo">
+                <img src="Imagen1.jpg" alt="Logo UnADM" style="border-radius:6px;">
+            </div>
+            <div class="header-title">Ecosistema digital de aprendizaje autogestivo</div>
+            <div class="header-social">
+                <a href="https://www.facebook.com/UnADM.Oficial/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/momentosunadm" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/channel/UC5Oms5ZMLVkZx8xwx191qfg" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <nav class="nav-pre">
+            <div class="nav-pre-inner" id="navPreInner">
+                <a href="#" onclick="showPage('bienvenida')" class="active" data-page="bienvenida">Bienvenida</a>
+                <a href="#" onclick="showPage('preguntasFrecuentes')" data-page="preguntasFrecuentes">Preguntas frecuentes</a>
+                <a href="#" onclick="showPage('login')" data-page="login">Inicio de sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HEADER POST-LOGIN -->
+    <header class="header-post" id="headerPost" style="display:none;">
+        <div class="header-top">
+            <div class="header-logo">
+                <img src="Imagen1.jpg" alt="Logo UnADM" style="border-radius:6px;">
+            </div>
+            <div class="header-title">Ecosistema digital de aprendizaje autogestivo</div>
+            <div class="header-social">
+                <a href="https://www.facebook.com/UnADM.Oficial/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/momentosunadm" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/channel/UC5Oms5ZMLVkZx8xwx191qfg" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <nav class="nav-post">
+            <div class="nav-post-inner" id="navPostInner">
+                <a href="#" onclick="showPage('inicioPost')" class="active" data-page="inicioPost">Inicio</a>
+                <div class="dropdown" id="dropdownRecursos">
+                    <a href="#" onclick="toggleDropdown(event,'dropdownRecursos')">Recursos académicos ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://unadmexico.knimbus.com/portal/v2/default/login" target="_blank">Biblioteca digital</a>
+                        <a href="https://proyectoterminal.unadmexico.mx/" target="_blank">Repositorio de proyectos terminales</a>
+                        <a href="https://cvl.unadmexico.mx/" target="_blank">Club virtual de lenguas</a>
+                        <a href="https://cvaa.unadmexico.mx/" target="_blank">Club virtual de asistencia académica</a>
+                        <a href="https://www.unadmexico.mx/nosotros/normatividad" target="_blank">Normatividad</a>
+                    </div>
+                </div>
+                <div class="dropdown" id="dropdownServicios">
+                    <a href="#" onclick="toggleDropdown(event,'dropdownServicios')">Servicios UnADM ▾</a>
+                    <div class="dropdown-content">
+                        <a href="https://www.unadmexico.mx/retos-ciudadanos/" target="_blank">Retos ciudadanos</a>
+                        <a href="https://planalma.unadmexico.mx/" target="_blank">Plan alma</a>
+                        <a href="https://unadmsaludable.unadmexico.mx/" target="_blank">UnADM saludable</a>
+                        <a href="https://www.unadmexico.mx/podcast" target="_blank">Podcast UnADM</a>
+                        <a href="http://gaceta.unadmexico.mx/" target="_blank">Gaceta</a>
+                    </div>
+                </div>
+                <a href="#" onclick="showPage('accionesFormativas')" data-page="accionesFormativas">Acciones formativas</a>
+                <a href="#" onclick="showPage('recursosDidacticos')" data-page="recursosDidacticos">Recursos didácticos</a>
+                <a href="#" onclick="showPage('comunidades')" data-page="comunidades">Comunidades</a>
+                <a href="#" onclick="showPage('miPerfil')" data-page="miPerfil"><i class="fas fa-user"></i> Mi perfil</a>
+                <a href="#" onclick="logout()" style="color:#a00;">Cerrar sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="main-content" id="mainContent">
+        <!-- Páginas Pre‑login -->
+        <div class="page active" id="page-bienvenida">
+            <h2 class="text-center" style="color:var(--accent);margin-bottom:20px;">Bienvenida al Ecosistema Digital</h2>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:14px;max-width:500px;margin:0 auto;">
+                <button class="btn btn-primary btn-lg" style="width:100%;" onclick="showPage('queEsEcosistema')">¿Qué es el ecosistema digital de aprendizaje autogestivo?</button>
+                <button class="btn btn-outline btn-lg" style="width:100%;" onclick="showPage('modalidadEstudio')">Modalidad de estudio</button>
+                <button class="btn btn-outline btn-lg" style="width:100%;" onclick="showPage('ejesTematicos')">Ejes temáticos</button>
+                <button class="btn btn-outline btn-lg" style="width:100%;" onclick="showPage('tiposContenidos')">Tipos de contenidos</button>
+                <button class="btn btn-outline btn-lg" style="width:100%;" onclick="showPage('tiposPoblacion')">Tipos de población</button>
+            </div>
+        </div>
+        <div class="page" id="page-queEsEcosistema">
+            <h2 style="color:var(--accent);">¿Qué es el ecosistema digital de aprendizaje autogestivo?</h2>
+            <p style="margin-top:14px;">Es un entorno virtual integral diseñado por la UnADM para facilitar el aprendizaje autogestivo y fomentar la comunidad UnADM, que ofrece recursos, herramientas y comunidades. Su objetivo es ofrecer un entorno digital de comunicación, colaboración, interacción y aprendizaje autogestivo que favorezca la construcción de conocimiento y el desarrollo de habilidades transversales de la comunidad educativa de la UnADM, servidores públicos y el público en general. </p>
+            <br>Creado con la intención de: </p>
+            <br>-Favorecer la autogestión del aprendizaje e incentivar la interacción, colaboración y construcción de conocimiento entre quienes integran la comunidad educativa. </p>
+            <br>-Divulgar aquellos recursos didácticos realizados por estudiantes, facilitadores (as) y personal administrativo de la Universidad. </p>
+            <br>-Impulsar el aprendizaje a lo largo de la vida, así como el desarrollo de habilidades transversales. </p>
+            <button class="btn btn-primary mt-2" onclick="showPage('bienvenida')">Volver</button>
+        </div>
+        <div class="page" id="page-modalidadEstudio">
+            <h2 style="color:var(--accent);">Modalidad de estudio</h2>
+            <p><strong>Aprendizaje autogestivo:</strong> El estudiante es responsable de su propio proceso.</p>
+            <button class="btn btn-primary mt-2" onclick="showPage('bienvenida')">Volver</button>
+        </div>
+        <div class="page" id="page-ejesTematicos">
+            <h2 style="color:var(--accent);">Ejes temáticos</h2><p>Inducción a la vida universitaria </p>
+            <br> Preparación para el aprendizaje autogestivo</p>
+            <br> Fortalecimiento académico</p>
+            <br> Desarrollo integral y personal</p>
+            <br> Actualización de figuras académicas</p>
+            <br> Profesionalización de servidores públicos</p>
+            <button class="btn btn-primary mt-2" onclick="showPage('bienvenida')">Volver</button>
+        </div>
+        <div class="page" id="page-tiposContenidos">
+            <h2 style="color:var(--accent);">Tipos de contenidos</h2><p>Cursos, talleres, recursos didácticos digitales, guías, videos, podcasts...</p>
+            <button class="btn btn-primary mt-2" onclick="showPage('bienvenida')">Volver</button>
+        </div>
+        <div class="page" id="page-tiposPoblacion">
+            <h2 style="color:var(--accent);">Tipos de población</h2><p>Comunidad UnADM, servidores públicos, público general.</p>
+            <button class="btn btn-primary mt-2" onclick="showPage('bienvenida')">Volver</button>
+        </div>
+        <div class="page" id="page-preguntasFrecuentes">
+            <h2 style="color:var(--accent);">Preguntas frecuentes</h2>
+            <p><strong><br>¿Qué es el ecosistema digital?</strong><br>Es una plataforma de aprendizaje autogestivo de la UnADM.</p>
+            <strong><br>¿Tienen costo los cursos, talleres y/o recursos?</strong><br>Por ahora todos los cursos, talleres y recursos son completamente gratuitos.</p>
+            <strong><br>¿Puedo tomar algún curso o taller en cualquier fecha?</strong><br>Se programan emisiones a lo largo del año, por lo que debes estar al pendiente de su apertura. Por otro lado, los recursos didácticos y las comunidades de interacción están siempre disponibles.</p>
+            <button class="btn btn-primary mt-2" onclick="showPage('bienvenida')">Volver</button>
+        </div>
+        <div class="page" id="page-login">
+            <h2 class="text-center" style="color:var(--accent);">Inicio de sesión</h2>
+            <div style="display:flex;flex-wrap:nowrap;gap:150px;justify-content:center;margin-top:30px;">
+                <div style="text-align:center;cursor:pointer;" onclick="showPage('datosAcceso')">
+                    <i class="fa fa-users fa-10x" aria-hidden="true"></i>
+                    <br><button class="btn btn-primary mt-2">Comunidad UnADM</button>
+                </div>
+                <div style="text-align:center;">
+                    <i class="fa fa-university fa-10x" aria-hidden="true"></i>
+                    <br><button class="btn btn-outline mt-2">Servidores Públicos</button>
+                </div>
+                <div style="text-align:center;">
+                    <i class="fa fa-globe fa-10x" aria-hidden="true"></i>
+                    <br><button class="btn btn-outline mt-2">Público general</button>
+                </div>
+            </div>
+            <button class="btn btn-primary mt-2" onclick="showPage('bienvenida')">Volver</button>
+        </div>
+        <div class="page" id="page-datosAcceso">
+            <h2 class="text-center" style="color:var(--accent);">Datos de acceso</h2>
+            <div style="max-width:400px;margin:16px auto;">
+                <div class="form-group"><label>Usuario</label><input type="text" placeholder="Ingresa tu usuario"></div>
+                <div class="form-group"><label>Contraseña</label><input type="password" placeholder="Ingresa tu contraseña"></div>
+                <div class="form-group" style="display:flex;align-items:center;gap:8px;background:#f9f9f9;padding:10px;border-radius:8px;">
+                    <input type="checkbox" id="recaptchaCheck" style="width:18px;height:18px;">
+                    <label for="recaptchaCheck"><i class="fa fa-refresh"></i> No soy un robot</label>
+                </div>
+                <button class="btn btn-primary" style="width:100%;" onclick="doLogin()">Ingresar</button>
+                <p class="text-center mt-2"><a href="#" style="color:var(--accent);">¿No tiene una cuenta? Regístrese aquí.</a></p>
+            </div>
+            <button class="btn btn-outline mt-2" onclick="showPage('login')">Volver</button>
+        </div>
+
+        <!-- Página Inicio (Post‑login) con banner dinámico -->
+        <div class="page" id="page-inicioPost">
+            <!-- Banner dinámico automático (3 imágenes editables en el array bannerImages) -->
+            <div class="banner-slider" id="bannerSlider">
+                <div class="banner-slides" id="bannerSlides">
+                    <div class="banner-slides" id="bannerSlides"></div>
+                    <!-- JS inserta las slides -->
+                </div>
+                <div class="banner-dots" id="bannerDots"></div>
+                <button class="banner-arrow banner-prev" onclick="changeBanner(-1)" aria-label="Anterior">◀</button>
+                <button class="banner-arrow banner-next" onclick="changeBanner(1)" aria-label="Siguiente">▶</button>
+            </div>
+
+            <h3 class="section-title" onclick="showPage('accionesFormativas')">Acciones formativas populares</h3>
+            <div class="carousel-wrapper" id="carouselInicioAF">
+                <button class="carousel-btn prev" onclick="slideCarousel('carouselInicioAF',-1)">◀</button>
+                <div class="carousel-container"><div class="carousel-track" id="trackInicioAF"></div></div>
+                <button class="carousel-btn next" onclick="slideCarousel('carouselInicioAF',1)">▶</button>
+            </div>
+            <h3 class="section-title" onclick="showPage('recursosDidacticos')">Recursos didácticos favoritos</h3>
+            <div class="carousel-wrapper" id="carouselInicioRD">
+                <button class="carousel-btn prev" onclick="slideCarousel('carouselInicioRD',-1)">◀</button>
+                <div class="carousel-container"><div class="carousel-track" id="trackInicioRD"></div></div>
+                <button class="carousel-btn next" onclick="slideCarousel('carouselInicioRD',1)">▶</button>
+            </div>
+            <h3 class="section-title" onclick="showPage('comunidades')">Comunidades que te pueden interesar</h3>
+            <div class="carousel-wrapper" id="carouselInicioCOM">
+                <button class="carousel-btn prev" onclick="slideCarousel('carouselInicioCOM',-1)">◀</button>
+                <div class="carousel-container"><div class="carousel-track" id="trackInicioCOM"></div></div>
+                <button class="carousel-btn next" onclick="slideCarousel('carouselInicioCOM',1)">▶</button>
+            </div>
+        </div>
+
+        <!-- Acciones Formativas -->
+        <div class="page" id="page-accionesFormativas">
+            <h2 class="text-center" style="color:var(--accent);">Acciones formativas autogestivas</h2>
+            <div class="d-flex responsive-stack" style="gap:16px;margin-top:12px;">
+                <div class="sidebar-left">
+                    <div class="search-box" style="position:relative;">
+                        <i class="fas fa-search"></i><input type="text" placeholder="Buscar curso/taller..." id="searchAF">
+                        <div class="search-suggestions" id="suggestionsAF"></div>
+                    </div>
+                    <div style="text-align:center;margin-top:16px;">
+                        <i class="far fa-calendar-alt" style="font-size:2.5rem;color:var(--accent);"></i>
+                        <p style="font-weight:600;">Consulta el calendario para inscribirte</p>
+                        <button class="btn btn-primary">Ver calendario <i class="fas fa-hand-pointer"></i></button>
+                    </div>
+                </div>
+                <div class="content-right" id="categoriasAF"></div>
+            </div>
+        </div>
+
+        <!-- Detalle de curso -->
+        <div class="page" id="page-detalleCurso">
+            <h2 id="detalleCursoTitulo" style="color:var(--accent);">Curso/Taller</h2>
+            <div class="detalle-layout mt-2">
+                <div class="detalle-left">
+                    <img id="detalleCursoImg" src="" alt="Curso" style="width:100%;border-radius:10px;max-height:250px;object-fit:cover;">
+                    <div class="card" style="padding:12px;margin-top:10px;">
+                        <button class="btn btn-outline btn-sm" style="width:100%;margin:3px 0;">Objetivo</button>
+                        <button class="btn btn-outline btn-sm" style="width:100%;margin:3px 0;">Duración (4 sem, 20 h)</button>
+                        <button class="btn btn-outline btn-sm" style="width:100%;margin:3px 0;">Contenido temático</button>
+                        <button class="btn btn-outline btn-sm" style="width:100%;margin:3px 0;">Requerimientos técnicos</button>
+                        <button class="btn btn-outline btn-sm" style="width:100%;margin:3px 0;">Sugerencias de AF</button>
+                    </div>
+                </div>
+                <div class="detalle-right">
+                    <div class="card evaluation-card" style="padding:14px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span><strong>Puntuación</strong></span>
+                            <span class="stars">★★★★★</span>
+                            <button class="btn btn-primary btn-sm">Inscribirse</button>
+                        </div>
+                        <div class="divider"></div>
+                        <h4>Comentarios sobre la acción formativa</h4>
+                        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;"><i class="fas fa-user-circle fa-2x" style="color:#888;"></i><div><strong>@Vero</strong> Este curso me ayudó a mejorar mis habilidades</div><span style="margin-left:auto;font-size:0.75rem;">12/05/26</span></div>
+                        <div class="divider"></div>
+                        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;"><i class="fas fa-user-circle fa-2x" style="color:#888;"></i><div><strong>@Pame</strong> Me gustaron las actividades, es muy recomendable.</div><span style="margin-left:auto;font-size:0.75rem;">10/05/26</span></div>
+                        <div class="divider"></div>
+                        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;"><i class="fas fa-user-circle fa-2x" style="color:#888;"></i><div><strong>@Leon</strong> Le pongo 5 estrellas porque fue muy útil para mí.</div><span style="margin-left:auto;font-size:0.75rem;">08/05/26</span></div>
+                        <div class="divider"></div>
+                        <p style="cursor:pointer;color:var(--accent);"><i class="fas fa-plus-circle"></i> Agregar comentario</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary mt-2" onclick="showPage('accionesFormativas')">Volver</button>
+        </div>
+
+        <!-- Recursos Didácticos -->
+        <div class="page" id="page-recursosDidacticos">
+            <h2 class="text-center" style="color:var(--accent);">Recursos didácticos digitales</h2>
+            <div class="d-flex responsive-stack" style="gap:16px;margin-top:12px;">
+                <div class="sidebar-left">
+                    <div class="search-box" style="position:relative;">
+                        <i class="fas fa-search"></i><input type="text" placeholder="Buscar recurso..." id="searchRD">
+                        <div class="search-suggestions" id="suggestionsRD"></div>
+                    </div>
+                    <div style="margin-top:16px;">
+                        <button class="btn btn-primary" style="width:100%;"><i class="fas fa-share-alt"></i> ¿Quieres compartir un recurso? Consulta las características y los requisitos con los que debe cumplir.</button>
+                    </div>
+                </div>
+                <div class="content-right" id="categoriasRD"></div>
+            </div>
+        </div>
+
+        <!-- Detalle de recurso -->
+        <div class="page" id="page-detalleRecurso">
+            <h2 id="detalleRecursoTitulo" style="color:var(--accent);">Nombre del recurso</h2>
+            <div class="detalle-layout mt-2">
+                <div class="detalle-left">
+                    <div class="card" style="padding:12px;">
+                        <button class="btn btn-outline btn-sm" style="width:100%;margin:3px 0;">Objetivo</button>
+                        <button class="btn btn-outline btn-sm" style="width:100%;margin:3px 0;">Tiempo de revisión</button>
+                        <button class="btn btn-outline btn-sm" style="width:100%;margin:3px 0;">Requerimientos técnicos</button>
+                    </div>
+                    <div class="card evaluation-card" style="padding:14px;margin-top:12px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span><strong>Puntuación</strong></span>
+                            <span class="stars">★★★★☆</span>
+                            <button class="btn btn-outline btn-sm">Agregar a favoritos</button>
+                        </div>
+                        <div class="divider"></div>
+                        <h4>Comentarios sobre el recurso</h4>
+                        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;"><i class="fas fa-user-circle fa-2x" style="color:#888;"></i><div><strong>@Vero</strong> Muy útil para mis trabajos.</div><span style="margin-left:auto;font-size:0.75rem;">15/05/26</span></div>
+                        <div class="divider"></div>
+                        <div style="display:flex;align-items:center;gap:8px;padding:6px 0;"><i class="fas fa-user-circle fa-2x" style="color:#888;"></i><div><strong>@Pame</strong> Claro y bien explicado.</div><span style="margin-left:auto;font-size:0.75rem;">11/05/26</span></div>
+                        <div class="divider"></div>
+                        <p style="cursor:pointer;color:var(--accent);"><i class="fas fa-plus-circle"></i> Agregar comentario</p>
+                    </div>
+                </div>
+                <div class="detalle-right">
+                    <div class="card" style="padding:16px;">
+                        <h3 style="color:var(--accent);">Visualización del recurso</h3>
+                        <div class="visualizacion-grid">
+                            <div style="text-align:center;padding:12px;background:#f9f9f9;border-radius:8px;"><i class="far fa-file-pdf fa-2x" style="color:#d00;"></i><br>PDF</div>
+                            <div style="text-align:center;padding:12px;background:#f9f9f9;border-radius:8px;"><i class="fas fa-video fa-2x" style="color:#00f;"></i><br>Video</div>
+                            <div style="text-align:center;padding:12px;background:#f9f9f9;border-radius:8px;"><i class="fas fa-volume-up fa-2x" style="color:#f80;"></i><br>Audio</div>
+                            <div style="text-align:center;padding:12px;background:#f9f9f9;border-radius:8px;"><i class="fab fa-html5 fa-2x" style="color:#e44;"></i><br>HTML</div>
+                            <div style="text-align:center;padding:12px;background:#f9f9f9;border-radius:8px;"><i class="far fa-file-word fa-2x" style="color:#06c;"></i><br>Word</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-primary mt-2" onclick="showPage('recursosDidacticos')">Volver</button>
+        </div>
+
+        <!-- Comunidades -->
+        <div class="page" id="page-comunidades">
+            <h2 class="text-center" style="color:var(--accent);">Comunidades de aprendizaje</h2>
+            <div class="d-flex responsive-stack" style="gap:16px;margin-top:12px;">
+                <div class="sidebar-left">
+                    <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Buscar comunidad..."></div>
+                    <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+                        <button class="btn btn-primary"><i class="fas fa-user-plus"></i> Quiero crear una comunidad</button>
+                        <button class="btn btn-outline"><i class="fas fa-scroll"></i> Normas para participar</button>
+                    </div>
+                </div>
+                <div class="content-right">
+                    <div class="carousel-wrapper" id="carouselComunidades">
+                        <button class="carousel-btn prev" onclick="slideCarousel('carouselComunidades',-1)">◀</button>
+                        <div class="carousel-container"><div class="carousel-track" id="trackComunidades"></div></div>
+                        <button class="carousel-btn next" onclick="slideCarousel('carouselComunidades',1)">▶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page" id="page-detalleComunidad">
+            <h2 class="text-center" style="color:var(--accent);" id="comunidadNombre">Uso de TIC para el aprendizaje</h2>
+            <div style="width:100%;height:120px;background:#e0e0e0;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:10px 0;">Imagen de portada</div>
+            <div class="d-flex responsive-stack" style="gap:12px;">
+                <div class="form-group" style="flex:1;"><label>Nombre</label><input type="text" value="Uso de TIC" readonly></div>
+                <div class="form-group" style="flex:2;"><label>Descripción</label><textarea rows="2" readonly>Comunidad enfocada en TIC para el aprendizaje autogestivo.</textarea></div>
+                <button class="btn btn-primary" style="align-self:flex-end;">Unirse</button>
+            </div>
+            <div class="community-menu">
+                <button class="btn" onclick="showPage('publicacionesRecientes')">Publicaciones recientes</button>
+                <button class="btn">Miembros</button>
+                <button class="btn">Documentos</button>
+                <button class="btn">Enlaces</button>
+                <button class="btn">Imágenes</button>
+                <button class="btn">Normas</button>
+            </div>
+            <button class="btn btn-outline mt-2" onclick="showPage('comunidades')">Volver</button>
+        </div>
+
+        <!-- Publicaciones recientes -->
+        <div class="page" id="page-publicacionesRecientes">
+            <h2 class="text-center" style="color:var(--accent);">Publicaciones recientes</h2>
+            <div class="community-menu">
+                <button class="btn active">Publicaciones recientes</button>
+                <button class="btn">Miembros</button>
+                <button class="btn">Documentos</button>
+                <button class="btn">Enlaces</button>
+                <button class="btn">Imágenes</button>
+                <button class="btn">Normas</button>
+            </div>
+            <div style="background:#fff;padding:16px;border-radius:10px;box-shadow:var(--shadow);margin:12px 0;">
+                <div style="display:flex;align-items:flex-start;gap:10px;">
+                    <i class="fas fa-user-circle fa-2x" style="color:#888;margin-top:4px;"></i>
+                    <div style="flex:1;">
+                        <p>Hola compañeros, un gusto ser parte de este grupo, espero compartir y crear una comunidad.</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                            <span class="stars">★★★★<i class="far fa-star"></i></span>
+                            <button class="btn btn-primary btn-sm">Comentar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="background:#fff;padding:16px;border-radius:10px;box-shadow:var(--shadow);">
+                <div style="display:flex;align-items:flex-start;gap:10px;">
+                    <i class="fas fa-user-circle fa-2x" style="color:#888;margin-top:4px;"></i>
+                    <div style="flex:1;">
+                        <textarea placeholder="Escribe tu publicación..." style="width:100%;min-height:60px;padding:10px;border:1px solid #ddd;border-radius:8px;font-family:inherit;"></textarea>
+                        <div style="text-align:right;margin-top:8px;">
+                            <button class="btn btn-primary">Publicar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-outline mt-2" onclick="showPage('detalleComunidad')">Volver</button>
+        </div>
+
+        <!-- Mi Perfil -->
+        <div class="page" id="page-miPerfil">
+            <h2 class="text-center" style="color:var(--accent);">Mi perfil</h2>
+            <div class="d-flex responsive-stack" style="gap:16px;margin-top:10px;align-items:flex-start;">
+                <div style="text-align:center;flex:0 0 180px;">
+                    <i class="fas fa-user-circle" style="font-size:5rem;color:#888;"></i>
+                    <div class="form-group mt-2">
+                        <label>Sobre mí (objetivo académico)</label>
+                        <textarea rows="3" style="font-size:0.85rem;">Apasionado por el aprendizaje continuo y la tecnología educativa.</textarea>
+                    </div>
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-pen"></i> Editar</button>
+                </div>
+                <div class="profile-panel">
+                    <div style="flex:1; min-width:300px; background:white; border-radius:16px; padding:25px; box-shadow:var(--shadow);">
+                        <div class="form-group"><label>Nombre de usuario</label><input type="text" value="Usuario UnADM" readonly></div>
+                        <div class="form-group"><label>Programa educativo / área</label><input type="text" value="Ingeniería en Desarrollo de Software" readonly></div>
+                        <div class="form-group"><label>Ciudad de residencia</label><input type="text" value="Ciudad de México" readonly></div>
+                        <div class="card-footer"><button class="btn btn-outline btn-sm"><i class="fas fa-pen"></i> Editar</button></div>
+                    </div>
+                    <div style="margin-top:14px;">
+                        <h4 style="color:var(--accent);">Acciones formativas inscritas</h4>
+                        <div class="carousel-wrapper" id="carouselPerfilAF">
+                            <button class="carousel-btn prev" onclick="slideCarousel('carouselPerfilAF',-1)">◀</button>
+                            <div class="carousel-container"><div class="carousel-track" id="trackPerfilAF"></div></div>
+                            <button class="carousel-btn next" onclick="slideCarousel('carouselPerfilAF',1)">▶</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="flex:0 0 180px; display:flex; flex-direction:column; gap: 8px;">
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-heart"></i> Recursos favoritos</button>
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-file-alt"></i> Recursos creados</button>
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-users"></i> Comunidades</button>
+                </div>
+            </div>
+            <button class="btn btn-primary mt-2" onclick="showPage('inicioPost')">Volver a Inicio</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <a href="#" onclick="showPage('bienvenida')">Aviso de privacidad</a>
+                <a href="#" onclick="showPage('preguntasFrecuentes')">Preguntas frecuentes</a>
+                <a href="#" onclick="showPage('queEsEcosistema')">¿Qué es el ecosistema?</a>
+            </div>
+            <div class="footer-legend">2026 UnADM - Ecosistema Digital de Aprendizaje Autogestivo</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
